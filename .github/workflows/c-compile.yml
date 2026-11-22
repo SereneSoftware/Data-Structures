@@ -18,5 +18,8 @@ jobs:
       - name: Set up GCC
         run: sudo apt-get update && sudo apt-get install -y gcc
 
-      - name: Check GCC version
-        run: gcc --version
+      - name: Compile C program
+        run: gcc -Wall -Wextra -std=c11 LinearSearch-BinarySearch-BubbleSort.c -o algorithm-demo
+
+      - name: Verify executable
+        run: test -f algorithm-demo
